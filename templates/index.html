@@ -1,37 +1,157 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html>
 <head>
     <meta charset="UTF-8">
-    <title>{{ title }}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f5f5f5;
-        }
-        h1 {
-            font-size: 1.8rem;
-            text-align: center;
-        }
-        .container {
-            background: white;
-            padding: 24px 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-            max-width: 480px;
-            width: 90%;
-        }
-    </style>
+    <title>Simulation Crédit Immobilier</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
 </head>
-<body>
-    <div class="container">
-        <h1>{{ title }}</h1>
-    </div>
+<body class="p-4">
+
+    <h1 class="mb-4">Simulation de Crédit Immobilier</h1>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form action="/simulate" method="post" class="row g-3">
+
+        <div class="col-md-3">
+            <label class="form-label">Taux (%)</label>
+            <input
+                type="number"
+                step="0.01"
+                name="taux"
+                class="form-control"
+                value="{{ form.taux if form else '' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Prix du bien (€)</label>
+            <input
+                type="number"
+                step="0.01"
+                name="prix"
+                class="form-control"
+                value="{{ form.prix if form else '' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Apport (€)</label>
+            <input
+                type="number"
+                step="0.01"
+                name="apport"
+                class="form-control"
+                value="{{ form.apport if form else '0' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">PTZ (€)</label>
+            <input
+                type="number"
+                step="0.01"
+                name="ptz"
+                class="form-control"
+                value="{{ form.ptz if form else '0' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Période (mois)</label>
+            <input
+                type="number"
+                name="periode"
+                class="form-control"
+                value="{{ form.periode if form else '' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Taux assurance (%)</label>
+            <input
+                type="number"
+                step="0.01"
+                name="taux_assurance"
+                class="form-control"
+                value="{{ form.taux_assurance if form else '0' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Frais de dossier (€)</label>
+            <input
+                type="number"
+                step="0.01"
+                name="frais_dossier"
+                class="form-control"
+                value="{{ form.frais_dossier if form else '0' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Frais de courtage (€)</label>
+            <input
+                type="number"
+                step="0.01"
+                name="frais_courtage"
+                class="form-control"
+                value="{{ form.frais_courtage if form else '0' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Taux frais notaire (%)</label>
+            <input
+                type="number"
+                step="0.1"
+                name="taux_frais_notaire"
+                class="form-control"
+                value="{{ form.taux_frais_notaire if form else '0' }}"
+            >
+        </div>
+
+        <h3 class="mt-4">IRA (optionnel)</h3>
+
+        <div class="col-md-3">
+            <label class="form-label">IRA – taux (%)</label>
+            <input
+                type="number"
+                step="0.01"
+                name="ira_taux"
+                class="form-control"
+                value="{{ form.ira_taux if form else '0' }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">IRA – expiration (mois)</label>
+            <input
+                type="number"
+                name="ira_expiration"
+                class="form-control"
+                value="{{ form.ira_expiration if form else '0' }}"
+            >
+        </div>
+
+        <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-primary">Calculer</button>
+        </div>
+    </form>
+
+    {% if result_json %}
+        <div class="mt-4">
+            <h2>Résultat</h2>
+            <pre>{{ result_json }}</pre>
+        </div>
+    {% endif %}
+
 </body>
 </html>
